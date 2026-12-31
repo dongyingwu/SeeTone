@@ -6,7 +6,14 @@ on:
       - main
     tags:
       - 'v*'
+      - 'V*'
+      - '[0-9]*.[0-9]*'
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional release tag to publish/update (e.g. v1.0.1). Leave blank for build-only.'
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -34,7 +41,7 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Prepare signing keystore (if secrets are configured)
+      - name: Prepare signing keystore
         id: signing
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -53,7 +60,7 @@ jobs:
           EOF
             echo "signed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Release signing secrets not configured; building unsigned APK. Add KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, and KEY_PASSWORD in repository Secrets."
+            echo "::warning::Release signing secrets not configured; building unsigned APK."
             echo "signed=false" >> "$GITHUB_OUTPUT"
           fi
 
@@ -61,13 +68,27 @@ jobs:
         run: ./gradlew testDebugUnitTest assembleRelease --no-daemon
 
       - name: Prepare release assets & checksums
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.release_tag }}
         run: |
           mkdir -p release-assets
-          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            VERSION="${GITHUB_REF_NAME#v}"
+          TARGET_TAG=""
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TARGET_TAG="${GITHUB_REF_NAME}"
+          elif [ -n "${INPUT_TAG}" ]; then
+            TARGET_TAG="${INPUT_TAG}"
+          fi
+
+          if [ -n "${TARGET_TAG}" ]; then
+            VERSION="$(echo "${TARGET_TAG}" | sed -E 's/^[vV]\.?//')"
+            echo "publish_release=true" >> "$GITHUB_OUTPUT"
+            echo "target_tag=${TARGET_TAG}" >> "$GITHUB_OUTPUT"
           else
             VERSION="${GITHUB_REF_NAME}-${GITHUB_RUN_NUMBER}"
+            echo "publish_release=false" >> "$GITHUB_OUTPUT"
           fi
+
           if [ "${{ steps.signing.outputs.signed }}" = "true" ]; then
             cp app/build/outputs/apk/release/app-release.apk "release-assets/SeeTone-${VERSION}.apk"
           else
@@ -83,9 +104,10 @@ jobs:
           path: release-assets/*
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.meta.outputs.publish_release == 'true'
         uses: softprops/action-gh-release@v3
         with:
+          tag_name: ${{ steps.meta.outputs.target_tag }}
           files: release-assets/*
           generate_release_notes: true
           make_latest: true
