@@ -2,6 +2,10 @@
 
 English | [简体中文](README.zh-CN.md)
 
+[![Release](https://img.shields.io/github/v/release/dongyingwu/SeeTone)](https://github.com/dongyingwu/SeeTone/releases)
+[![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3E6A8D?logo=android&logoColor=white)](https://github.com/dongyingwu/SeeTone/releases)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
+
 A minimalist, folder-first Android audio player focused on clean browsing, **gapless playback**, **ALAC & multi-format decoding**, **SMB1/2/3 LAN shares**, and **live Internet Radio** — with no complex playlists.
 
 ## Screenshots
@@ -37,13 +41,15 @@ A minimalist, folder-first Android audio player focused on clean browsing, **gap
 - **Bilingual EN / 中文 & Dark / Light Themes**
   - Live **EN / 中文** toggle and **Dark / Light** theme toggle in the top bar of **every** screen.
 
-## Install Distribution APK
+## Download / Install Distribution APK
 
-Download or grab the signed release APK (`app/build/outputs/apk/release/app-release.apk`, copied to `dist/SeeTone-1.0.0.apk` locally) and sideload it on Android 7.0+ (`minSdk 24`).
+Grab the latest signed release APK from [**GitHub Releases**](https://github.com/dongyingwu/SeeTone/releases) and sideload it on Android 7.0+ (`minSdk 24`):
+
+- `SeeTone-1.0.0.apk` — signed Android release APK (~25.5 MB, includes FFmpeg native audio decoders for `arm64-v8a`, `armeabi-v7a`, `x86`, and `x86_64`)
+- `SHA256SUMS.txt` — SHA-256 verification checksum
 
 - **Version:** `1.0.0`
 - **Package ID:** `com.seetone.app`
-- **Size:** ~25.5 MB (includes FFmpeg native audio decoders for `arm64-v8a`, `armeabi-v7a`, `x86`, and `x86_64`)
 
 ## Build from Source
 

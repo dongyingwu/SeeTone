@@ -2,6 +2,10 @@
 
 [English](README.md) | 简体中文
 
+[![Release](https://img.shields.io/github/v/release/dongyingwu/SeeTone)](https://github.com/dongyingwu/SeeTone/releases)
+[![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3E6A8D?logo=android&logoColor=white)](https://github.com/dongyingwu/SeeTone/releases)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
+
 一款极简、以**文件夹为核心**的 Android 音频播放器，主打干净直观的浏览体验、**无缝播放（Gapless）**、**ALAC 等全格式解码**、**SMB1/2/3 局域网共享**与**网络直播电台**，没有繁琐的歌单系统。
 
 ## 界面预览
@@ -37,13 +41,15 @@
 - **中英双语 & 深浅主题**
   - **主页、文件列表、播放界面** 均提供一键 **EN / 中文** 语言切换与 **深色 / 浅色** 主题切换。
 
-## 安装分发版 APK
+## 下载与安装分发版 APK
 
-分发版签名 APK 位于 `app/build/outputs/apk/release/app-release.apk`（本地同时复制为 `dist/SeeTone-1.0.0.apk`），支持 Android 7.0+（`minSdk 24`）直接安装。
+前往 [**GitHub Releases**](https://github.com/dongyingwu/SeeTone/releases) 下载最新签名分发版 APK，支持 Android 7.0+（`minSdk 24`）直接安装：
+
+- `SeeTone-1.0.0.apk` — 签名分发版 APK（约 25.5 MB，内置 `arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64` 四架构 FFmpeg 音频解码库）
+- `SHA256SUMS.txt` — SHA-256 校验值
 
 - **版本号：** `1.0.0`
 - **包名：** `com.seetone.app`
-- **体积：** 约 25.5 MB（内置 `arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64` 四架构 FFmpeg 音频解码库）
 
 ## 从源码构建
 
